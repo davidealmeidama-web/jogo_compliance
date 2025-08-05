@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jogo de Compliance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset básico */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cabeçalho */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(0, 0, 0, 0.25);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header a {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(118, 75, 162, 0.5);
+      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+      user-select: none;
+      font-size: 1.1rem;
+      gap: 8px;
+    }
+    header a:hover {
+      background: #764ba2;
+      box-shadow: 0 8px 25px rgba(118, 75, 162, 0.8);
+      transform: translateY(-3px);
+    }
+
+    /* Ícones no cabeçalho */
+    header a svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Conteúdo principal */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    main h1 {
+      font-weight: 700;
+      font-size: 3rem;
+      margin-bottom: 12px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+    }
+    main p {
+      font-size: 1.4rem;
+      color: #ddd;
+      max-width: 650px;
+      margin: 0 auto 48px auto;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Menu principal com grid */
+    nav.menu-principal {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 900px;
+      padding: 0 10px;
+    }
+
+    nav.menu-principal a {
+      background: #fff;
+      color: #764ba2;
+      font-weight: 700;
+      padding: 20px 30px;
+      border-radius: 18px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(118, 75, 162, 0.35);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+      user-select: none;
+    }
+    nav.menu-principal a:hover {
+      background: #764ba2;
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(118, 75, 162, 0.8);
+      transform: translateY(-4px);
+    }
+
+    /* Ícones dentro dos botões */
+    nav.menu-principal a svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    /* Rodapé */
+    footer {
+      padding: 14px 20px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.18);
+      font-size: 0.9rem;
+      color: #ccc;
+      user-select: none;
+    }
+
+    /* Responsividade */
+    @media (max-width: 640px) {
+      main h1 {
+        font-size: 2.2rem;
+      }
+      main p {
+        font-size: 1.1rem;
+      }
+      nav.menu-principal a {
+        font-size: 1.1rem;
+        padding: 16px 20px;
+      }
+      header {
+        padding: 15px 20px;
+      }
+      header a {
+        font-size: 1rem;
+        padding: 10px 16px;
+      }
+      nav.menu-principal {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  {% if user_name %}
+  <header>
+    <div style="display: flex; gap: 16px;">
+      <a href="{{ url_for('perfil') }}" aria-label="Meu Perfil">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+        Meu Perfil
+      </a>
+      <a href="{{ url_for('manual') }}" aria-label="Manual do Jogador">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 2H9C7.9 2 7 2.9 7 4v16c0 1.1.9 2 2 2h10V2zM9 20V4h10v16H9zM4 6h2v12H4z"/>
+        </svg>
+        Manual do Jogador
+      </a>
+    </div>
+    <a href="{{ url_for('logout') }}" aria-label="Sair do jogo">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M16 13v-2H7V8l-5 4 5 4v-3zM20 3h-8v2h8v14h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+      </svg>
+      🚪 Sair
+    </a>
+  </header>
+
+  <main>
+    <h1>Bem-vindo ao Jogo de Compliance</h1>
+    <p>Teste seus conhecimentos, desafie amigos e torne-se o mestre da integridade!</p>
+
+    <nav class="menu-principal" role="navigation" aria-label="Menu principal">
+      <a href="{{ url_for('quiz') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 17v-2h6v2H9zm0-4v-2h6v2H9zm-6-2h2v6H3v-6zM21 4H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM7 18H5v-2h2v2zm14-2h-4v-2h4v2zm0-4h-4v-2h4v2z"/>
+        </svg>
+        🧠 Começar o Quiz
+      </a>
+      <a href="{{ url_for('ranking') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 14h3v7H7zm7-4h3v11h-3zM2 12h3v10H2zm18-4h3v14h-3z"/>
+        </svg>
+        🏆 Ver Ranking
+      </a>
+      <a href="{{ url_for('desafiar') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17 8h-2V6H9v2H7V6c0-1.1.9-2 2-2h2V2h2v2h2c1.1 0 2 .9 2 2v2zM7 18h2v-2h6v2h2v-2h-2v-2H9v2H7v2z"/>
+        </svg>
+        ⚔️ Desafiar alguém
+      </a>
+      <a href="{{ url_for('acerta_palavra') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 5v14h18V5H3zm2 2h14v10H5V7zm4 2v2h2V9H9zm0 4v2h2v-2H9zm4-4v2h2V9h-2zm0 4v2h2v-2h-2z"/>
+        </svg>
+        🎯 Acerte a Palavra
+      </a>
+      <a href="{{ url_for('meus_desafios') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 3H3v18h18V3zm-2 16H5v-2h14v2zm0-4H5v-2h14v2zm0-4H5V9h14v2z"/>
+        </svg>
+        📨 Meus Desafios
+      </a>
+      <a href="{{ url_for('escolher_personagem') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a7 7 0 0 0-7 7v4a7 7 0 0 0 14 0v-4a7 7 0 0 0-7-7zM6 9a6 6 0 0 1 12 0v4a6 6 0 0 1-12 0v-4z"/>
+        </svg>
+        🎭 Escolher Personagem
+      </a>
+    </nav>
+  </main>
+
+  <footer>
+    &copy; 2025 Jogo de Compliance
+  </footer>
+
+  {% else %}
+ <div class="container" style="
+	margin: auto;
+	max-width: 420px;
+	padding: 48px 40px;
+	text-align: center;
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 20px;
+	box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+	backdrop-filter: blur(12px);
+	border: 1px solid rgba(255, 255, 255, 0.2);	
+	">
+  <h1 style="font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 24px;">
+    Bem-vindo ao Jogo de Compliance
+  </h1>
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  ">
+    <a href="{{ url_for('login') }}" style="
+      flex: 1 1 150px;
+      background: #ffffff;
+      color: #764ba2;
+      font-weight: 600;
+      padding: 14px 0;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 16px rgba(118, 75, 162, 0.3);
+      transition: all 0.3s ease;
+    " onmouseover="this.style.background='#f1ecfa'" onmouseout="this.style.background='#fff'">
+      🔐 Login
+    </a>
+
+    <a href="{{ url_for('registro') }}" style="
+      flex: 1 1 150px;
+      background: #ffffff;
+      color: #764ba2;
+      font-weight: 600;
+      padding: 14px 0;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 16px rgba(118, 75, 162, 0.3);
+      transition: all 0.3s ease;
+    " onmouseover="this.style.background='#f1ecfa'" onmouseout="this.style.background='#fff'">
+      ✍️ Registrar-se
+    </a>
+  </div>
+</div>
+
+  {% endif %}
+</body>
+</html>

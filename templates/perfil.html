@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Perfil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9fafb;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        .perfil-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        }
+        .perfil-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .perfil-header img {
+            width: 100px;
+            height: 100px;
+        }
+        .stats {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .stat {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #475569;
+        }
+        .stat p {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        .edit-btn {
+            margin-top: 20px;
+        }
+        .edit-btn a {
+            text-decoration: none;
+            background: #3b82f6;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👤 Meu Perfil</h1>
+        <div class="perfil-card">
+            <div class="perfil-header">
+                {% if personagem %}
+				<img src="/static/personagens/personagem1.png" alt="Teste">
+				{% else %}
+				<img src="{{ url_for('static', filename='personagens/padrao.png') }}" alt="Personagem padrão">
+				{% endif %}
+                <div>
+                    <h2>{{ nome_usuario }}</h2>
+                    <p><strong>Ranking Atual:</strong> {{ ranking }}º lugar</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat"><h3>Acertos Gerais</h3><p>{{ acertos_gerais }}</p></div>
+                <div class="stat"><h3>Erros Gerais</h3><p>{{ erros_gerais }}</p></div>
+                <div class="stat"><h3>Acertos Desafios</h3><p>{{ acertos_desafios }}</p></div>
+                <div class="stat"><h3>Erros Desafios</h3><p>{{ erros_desafios }}</p></div>
+                <div class="stat"><h3>Desafios Ganhos</h3><p>{{ desafios_ganhos }}</p></div>
+                <div class="stat"><h3>Desafios Perdidos</h3><p>{{ desafios_perdidos }}</p></div>
+            </div>
+
+            <div class="edit-btn">
+                <a href="{{ url_for('editar_personagem') }}">🧙 Trocar Personagem</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

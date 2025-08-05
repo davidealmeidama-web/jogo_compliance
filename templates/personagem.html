@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Escolher Personagem</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .personagens {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        .personagens label {
+            text-align: center;
+            cursor: pointer;
+        }
+        .personagens img {
+            width: 120px;
+            height: auto;
+            border: 3px solid transparent;
+            border-radius: 10px;
+            transition: border 0.3s ease;
+        }
+        .personagens input[type="radio"]:checked + img {
+            border-color: #2980b9;
+        }
+        button {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Escolha seu Personagem</h1>
+    <form method="POST">
+        <div class="personagens">
+            {% for personagem in personagens %}
+                <label>
+                    <input type="radio" name="personagem" value="{{ personagem }}" style="display:none" required>
+                    <img src="{{ url_for('static', filename='personagens/' ~ personagem) }}" alt="{{ personagem }}">
+                    <div>{{ personagem.split('.')[0]|capitalize }}</div>
+                </label>
+            {% endfor %}
+        </div>
+        <div style="text-align:center;">
+            <button type="submit">Salvar Escolha</button>
+        </div>
+    </form>
+</body>
+</html>

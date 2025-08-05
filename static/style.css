@@ -1,0 +1,225 @@
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Corpo da página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    color: #34495e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+/* Títulos */
+h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+/* Parágrafos */
+p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: #5d6d7e;
+}
+
+/* Container para links e botões da home */
+.home-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* Estilo dos links da home como botões */
+.home-links a {
+    flex: 1 1 200px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    text-decoration: none;
+    padding: 18px 0;
+    border-radius: 35px;
+    font-weight: 700;
+    font-size: 1.3rem;
+    box-shadow: 0 6px 12px rgba(101, 71, 255, 0.4);
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    user-select: none;
+}
+
+/* Efeito hover para botões */
+.home-links a:hover,
+.home-links a:focus {
+    background: linear-gradient(135deg, #4e09bb, #1e55db);
+    box-shadow: 0 10px 18px rgba(66, 43, 198, 0.6);
+    transform: translateY(-3px);
+    outline: none;
+}
+
+/* Formulários (login, registro, quiz) */
+form {
+    background-color: white;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto 40px auto;
+    text-align: left;
+}
+
+/* Labels e inputs */
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #34495e;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    border: 2px solid #c3cfe2;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="password"]:focus {
+    border-color: #6a11cb;
+    outline: none;
+}
+
+/* Botões do formulário */
+form button {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    font-weight: 700;
+    border: none;
+    padding: 14px 0;
+    width: 100%;
+    border-radius: 35px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(101, 71, 255, 0.4);
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+form button:hover,
+form button:focus {
+    background: linear-gradient(135deg, #4e09bb, #1e55db);
+    transform: translateY(-3px);
+    outline: none;
+}
+
+/* Perguntas do quiz */
+#pergunta-enunciado {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Lista de alternativas */
+form .alternativas label {
+    display: block;
+    background-color: #ecf0f1;
+    margin-bottom: 12px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #34495e;
+    transition: background-color 0.3s ease;
+}
+
+form .alternativas label:hover {
+    background-color: #d6dbdf;
+}
+
+form input[type="radio"] {
+    margin-right: 12px;
+}
+
+/* Placar */
+#placar {
+    border: 2px solid #34495e;
+    padding: 18px 22px;
+    margin-bottom: 30px;
+    background-color: #ecf0f1;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #2c3e50;
+}
+
+/* Resultado da resposta */
+#resultado {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+#resultado.correto {
+    color: #27ae60;
+}
+
+#resultado.errado {
+    color: #c0392b;
+}
+
+/* Avisos */
+.aviso {
+    background-color: #f39c12;
+    color: white;
+    font-weight: 700;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    .home-links a {
+        flex: 1 1 100%;
+        font-size: 1.1rem;
+        padding: 14px 0;
+        border-radius: 25px;
+    }
+
+    form {
+        padding: 20px 20px;
+        max-width: 100%;
+    }
+
+    #pergunta-enunciado {
+        font-size: 1.3rem;
+    }
+
+    #placar {
+        font-size: 1rem;
+        padding: 15px 18px;
+    }
+}

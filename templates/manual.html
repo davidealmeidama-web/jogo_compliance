@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Manual do Jogador - Jogo de Compliance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        /* Reset básico */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #f0f0f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 40px 50px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+        h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+        }
+        h2 {
+            font-weight: 600;
+            font-size: 1.8rem;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #9a7ade;
+            padding-bottom: 6px;
+        }
+        p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: #e6e6fa;
+        }
+        ul {
+            margin-left: 20px;
+            margin-top: 8px;
+            color: #dcdcff;
+        }
+        ul li {
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+        a.button-back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 28px;
+            background: #764ba2;
+            color: #fff;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.6);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        a.button-back:hover {
+            background: #5b3680;
+            box-shadow: 0 8px 24px rgba(91, 54, 128, 0.8);
+        }
+        /* Scrollbar personalizado para container */
+        .container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .container::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+        .container::-webkit-scrollbar-thumb {
+            background: #9a7ade;
+            border-radius: 10px;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 25px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+            p, ul li {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Manual do Jogador</h1>
+
+        <h2>1. Objetivo do Jogo</h2>
+        <p>
+            O Jogo de Compliance tem como objetivo principal testar seus conhecimentos sobre boas práticas de compliance, ética e integridade.
+            Responda corretamente aos quizzes para acumular pontos e desafie seus colegas para uma competição saudável.
+        </p>
+
+        <h2>2. Como Jogar</h2>
+        <ul>
+            <li>Após fazer login, escolha começar o quiz para responder perguntas aleatórias sobre compliance.</li>
+            <li>Cada resposta correta soma pontos à sua pontuação geral.</li>
+            <li>Você pode desafiar outros jogadores para partidas de quiz em turnos.</li>
+            <li>No desafio, os jogadores respondem alternadamente até que alguém alcance a pontuação necessária para vencer.</li>
+            <li>Acompanhe seu progresso e ranking na seção de perfil e ranking.</li>
+        </ul>
+
+        <h2>3. Regras Importantes</h2>
+        <ul>
+            <li>Responda com atenção: cada pergunta tem apenas uma resposta correta.</li>
+            <li>Durante desafios, aguarde sua vez para responder para que o jogo funcione corretamente.</li>
+            <li>O uso de fontes externas ou ajuda durante o quiz não é permitido para manter a competição justa.</li>
+            <li>Mantenha o respeito com os demais jogadores em todas as interações do jogo.</li>
+        </ul>
+
+        <h2>4. Recursos Adicionais</h2>
+        <p>
+            Você pode escolher seu personagem na seção "Escolher Personagem" para personalizar sua experiência no jogo.
+            Além disso, acompanhe seus desafios recebidos, aceite ou recuse convites para partidas e veja seu desempenho detalhado no perfil.
+        </p>
+
+        <h2>5. Suporte</h2>
+        <p>
+            Em caso de dúvidas ou problemas, entre em contato com o administrador do sistema.
+        </p>
+
+        <a href="{{ url_for('home') }}" class="button-back">← Voltar ao Menu Principal</a>
+    </div>
+</body>
+</html>

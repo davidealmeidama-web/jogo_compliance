@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Meus Desafios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: #f8fafc;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 40px;
+            margin-bottom: 16px;
+            font-size: 1.4rem;
+            color: #dbeafe;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 6px;
+        }
+
+        .card {
+            background: #f8fafc;
+            color: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card img.avatar {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+            font-size: 15px;
+        }
+
+        .vez-atual {
+            font-weight: bold;
+            color: #0ea5e9;
+        }
+
+        .actions {
+            margin-top: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-aceitar {
+            background: #10b981;
+            color: white;
+            margin-right: 10px;
+        }
+
+        .btn-recusar {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-jogar {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .sem-desafios {
+            font-style: italic;
+            color: #cbd5e1;
+        }
+
+        a.voltar {
+            display: block;
+            text-align: center;
+            margin-top: 40px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a.voltar:hover {
+            text-decoration: underline;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚔️ Meus Desafios</h1>
+
+        <h2>📨 Pendentes</h2>
+        {% if desafios_pendentes %}
+            {% for desafio in desafios_pendentes %}
+                <div class="card">
+                    <img src="{{ url_for('static', filename='personagens/' + (desafio.personagem_desafiador or 'padrao') + '.png') }}" class="avatar" alt="Avatar">
+                    <div class="card-content">
+                        <p><strong>{{ desafio.nome_desafiador }}</strong></p>
+                        <p>🏆 Desafios ganhos: {{ desafio.desafios_ganhos }}</p>
+                        <div class="actions">
+                            <a href="{{ url_for('aceitar_desafio', desafio_id=desafio.id) }}" class="btn btn-aceitar">✅ Aceitar</a>
+                            <a href="{{ url_for('recusar_desafio', desafio_id=desafio.id) }}" class="btn btn-recusar">❌ Recusar</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="sem-desafios">Nenhum desafio pendente.</p>
+        {% endif %}
+
+        <h2>🚀 Em Andamento</h2>
+        {% if desafios_ativos %}
+            {% for desafio in desafios_ativos %}
+                <div class="card">
+                    <img src="{{ url_for('static', filename='personagens/' + (desafio.personagem_desafiador or 'padrao') + '.png') }}" class="avatar" alt="Avatar">
+                    <div class="card-content">
+                        <p><strong>Desafiante:</strong> {{ desafio.nome_desafiador }}</p>
+                        <p><strong>Desafiado:</strong> {{ desafio.nome_desafiado }}</p>
+                        <p><strong>Pontuação:</strong> {{ desafio.nome_desafiador }}: {{ desafio.pontuacao_desafiador }} x {{ desafio.nome_desafiado }}: {{ desafio.pontuacao_desafiado }}</p>
+                        <p><strong>Vez de:</strong> <span class="vez-atual">{{ desafio.nome_vez_atual }}</span></p>
+                        {% if desafio.vez_atual == user_id %}
+                            <div class="actions">
+                                <a href="{{ url_for('quiz', desafio=desafio.id) }}" class="btn btn-jogar">🎯 Jogar Agora</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="sem-desafios">Nenhum desafio em andamento.</p>
+        {% endif %}
+
+        <a href="{{ url_for('home') }}" class="voltar">🏠 Voltar ao Início</a>
+    </div>
+</body>
+</html>

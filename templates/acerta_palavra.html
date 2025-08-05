@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Acerte a Palavra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+                         Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: #f7f7f7; /* Fundo branco/clarinho */
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #222;
+        }
+        h1 {
+            font-weight: 700;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: none;
+        }
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #444;
+            margin-bottom: 30px;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        #info-palavra {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            user-select: none;
+        }
+
+        #current-attempt {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            max-width: 100%;
+            width: 100%;
+            flex-wrap: nowrap; /* força não quebrar linha */
+            overflow-x: auto;  /* barra horizontal se necessário */
+            padding-bottom: 5px; /* espaço para a scrollbar */
+        }
+
+        .letter-box {
+            flex: 0 0 48px; /* largura fixa */
+            height: 48px;
+            line-height: 48px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            user-select: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            color: #888;
+            border: 2px solid #ccc;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+            min-width: 48px; /* garante largura mínima */
+        }
+        .letter-box.filled {
+            background-color: #4caf50;
+            box-shadow: 0 4px 10px #3a7d36;
+            color: white;
+            border-color: #3a7d36;
+        }
+        .correct {
+            background-color: #4caf50;
+            box-shadow: 0 4px 10px #3a7d36;
+            color: white;
+            border-color: #3a7d36;
+        }
+        .present {
+            background-color: #fbc02d;
+            box-shadow: 0 4px 10px #c49000;
+            color: white;
+            border-color: #c49000;
+        }
+        .absent {
+            background-color: #9e9e9e;
+            box-shadow: 0 4px 10px #6b6b6b;
+            color: white;
+            border-color: #6b6b6b;
+        }
+
+        #attempts {
+            max-width: 480px;
+            width: 100%;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .attempt {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: nowrap; /* evita quebra linha nas tentativas */
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            max-width: 480px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 14px 18px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            transition: border-color 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        input[type="text"]:focus {
+            border-color: #4caf50;
+            outline: none;
+            box-shadow: 0 0 8px #4caf50a0;
+        }
+
+        button {
+            background-color: #4caf50;
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 14px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px #3a7d36;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            user-select: none;
+        }
+        button:disabled {
+            background-color: #a5d6a7;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        button:hover:not(:disabled) {
+            background-color: #45a045;
+            box-shadow: 0 6px 16px #2e662e;
+        }
+
+        #mensagem-final {
+            margin-top: 40px;
+            max-width: 480px;
+            background: white;
+            border-radius: 12px;
+            padding: 30px 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            text-align: center;
+            color: #222;
+        }
+        #mensagem-final h2 {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 16px;
+            color: #333;
+        }
+        #mensagem-final p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+            color: #555;
+        }
+        #mensagem-final strong {
+            color: #000;
+            font-weight: 700;
+        }
+
+        a#voltar-menu {
+            margin-top: 50px;
+            color: #222;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        a#voltar-menu:hover {
+            color: #4caf50;
+        }
+
+        /* Mobile */
+        @media (max-width: 520px) {
+            .letter-box {
+                width: 36px;
+                height: 36px;
+                line-height: 36px;
+                font-size: 1.2rem;
+            }
+            input[type="text"], button {
+                font-size: 1rem;
+                padding: 12px 16px;
+            }
+            #mensagem-final {
+                padding: 20px 16px;
+            }
+        }
+		
+		#msg-final {
+			display: none;
+			margin-top: 20px;
+			padding: 20px;
+			background-color: #ffffff;
+			border: 2px solid #ccc;
+			border-radius: 16px;
+			box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+			animation: aparecerSuave 0.4s ease-in-out;
+			max-width: 600px;
+			margin-left: auto;
+			margin-right: auto;
+			text-align: center;
+			font-family: 'Segoe UI', sans-serif;
+		}
+
+		#msg-final h2 {
+			font-size: 24px;
+			margin-bottom: 10px;
+			color: #2c3e50;
+		}
+
+		#msg-final p {
+			font-size: 16px;
+			margin: 8px 0;
+			color: #555;
+		}
+
+		#msg-final strong {
+			color: #000;
+		}
+
+		@keyframes aparecerSuave {
+			from {
+				opacity: 0;
+				transform: translateY(10px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+    </style>
+</head>
+<body>
+    <h1>🎯 Acerte a Palavra</h1>
+    <p class="subtitle">Tente adivinhar a palavra secreta sobre compliance em até 6 tentativas!</p>
+
+    <div id="info-palavra" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="current-attempt" aria-label="Visualização da tentativa atual"></div>
+
+    <form id="guess-form" aria-label="Formulário para tentativa da palavra secreta">
+        <input
+            type="text"
+            id="guess"
+            maxlength="20"
+            autofocus
+            required
+            placeholder="Carregando..."
+            aria-describedby="dica-tamanho"
+            aria-autocomplete="none"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="characters"
+            spellcheck="false"
+        />
+        <button type="submit" aria-label="Enviar tentativa">Tentar</button>
+    </form>
+
+    <div id="attempts" aria-live="polite" aria-atomic="true" role="region"></div>
+
+    <div id="mensagem-final" style="display: none;" role="alert"></div>
+
+    <a href="{{ url_for('home') }}" id="voltar-menu" aria-label="Voltar ao menu principal">← Voltar ao menu</a>
+
+    <script>
+        const tentativasMax = 6;
+        const attemptsDiv = document.getElementById("attempts");
+        const form = document.getElementById("guess-form");
+        const input = document.getElementById("guess");
+        const msgFinal = document.getElementById("mensagem-final");
+        const infoPalavra = document.getElementById("info-palavra");
+        const currentAttemptDiv = document.getElementById("current-attempt");
+        let tentativas = 0;
+        let palavraSecretaLength = 0;
+
+        function criarCaixasVazias(tamanho) {
+            currentAttemptDiv.innerHTML = "";
+            for(let i = 0; i < tamanho; i++) {
+                const span = document.createElement("span");
+                span.classList.add("letter-box");
+                currentAttemptDiv.appendChild(span);
+            }
+        }
+
+        function atualizarCaixas(tentativa, resultado) {
+            currentAttemptDiv.innerHTML = "";
+            for(let i = 0; i < tentativa.length; i++) {
+                const span = document.createElement("span");
+                span.classList.add("letter-box");
+
+                if (resultado) {
+                    if (resultado[i].status === 'correta') span.classList.add("correct");
+                    else if (resultado[i].status === 'presente') span.classList.add("present");
+                    else span.classList.add("absent");
+
+                    span.textContent = resultado[i].letra.toUpperCase();
+                } else {
+                    span.textContent = tentativa[i].toUpperCase();
+                }
+
+                currentAttemptDiv.appendChild(span);
+            }
+        }
+
+        fetch('/acerta-palavra/iniciar')
+            .then(response => response.json())
+            .then(data => {
+                if (data.erro) {
+                    alert("Erro ao iniciar o jogo: " + data.erro);
+                    input.disabled = true;
+                    return;
+                }
+                palavraSecretaLength = data.tamanho;
+                input.maxLength = palavraSecretaLength;
+                input.placeholder = `Digite uma palavra com ${palavraSecretaLength} letras`;
+                input.disabled = false;
+
+                infoPalavra.textContent = `A SUA PALAVRA SECRETA TEM ${palavraSecretaLength} LETRAS`;
+
+                criarCaixasVazias(palavraSecretaLength);
+            })
+            .catch(err => {
+                alert("Erro ao iniciar o jogo: " + err);
+                input.disabled = true;
+            });
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            if (tentativas >= tentativasMax) return;
+
+            let tentativa = input.value
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-zç]/g, "");
+
+            if (tentativa.length !== palavraSecretaLength) {
+                alert(`A palavra tem exatamente ${palavraSecretaLength} letras.`);
+                return;
+            }
+
+            atualizarCaixas(tentativa);
+
+            input.value = "";
+
+            fetch('/acerta-palavra/tentar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ tentativa: tentativa })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.erro) {
+                    alert("Erro: " + data.erro);
+                    criarCaixasVazias(palavraSecretaLength);
+                    return;
+                }
+
+                atualizarCaixas(tentativa, data.resultado);
+
+                const tentativaDiv = document.createElement("div");
+                tentativaDiv.classList.add("attempt");
+
+                data.resultado.forEach(item => {
+                    const span = document.createElement("span");
+                    span.classList.add("letter-box");
+
+                    if (item.status === 'correta') span.classList.add("correct");
+                    else if (item.status === 'presente') span.classList.add("present");
+                    else span.classList.add("absent");
+
+                    span.textContent = item.letra.toUpperCase();
+                    tentativaDiv.appendChild(span);
+                });
+
+                attemptsDiv.appendChild(tentativaDiv);
+
+                tentativas++;
+
+                if (tentativas >= tentativasMax || data.acertou) {
+                    mostrarMensagemFinal(data);
+                    bloquearInput();
+                }
+            })
+            .catch(err => {
+                alert("Erro na tentativa: " + err);
+                criarCaixasVazias(palavraSecretaLength);
+            });
+        });
+
+        function bloquearInput() {
+            input.disabled = true;
+            form.querySelector('button').disabled = true;
+        }
+
+        function mostrarMensagemFinal(data) {
+			msgFinal.style.display = "block";
+
+			const descricaoFinal = (data.descricao && data.descricao.trim().length > 0)
+				? data.descricao
+				: "Descrição não disponível";
+
+			msgFinal.innerHTML = `
+				<h2>${data.acertou ? "🎉 Parabéns, você acertou!" : "😞 Não foi dessa vez!"}</h2>
+				<p>A palavra era: <strong>${data.palavra_correta?.toUpperCase() || "Indisponível"}</strong></p>
+				<p><em>${descricaoFinal}</em></p>
+    `		 ;
+		}
+    </script>
+</body>
+</html>

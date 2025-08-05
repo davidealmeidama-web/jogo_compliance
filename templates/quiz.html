@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Quiz de Compliance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        let tempoRestante = 30;
+        let timerInterval;
+
+        function iniciarCronometro() {
+            const cronometroEl = document.getElementById('cronometro');
+            timerInterval = setInterval(() => {
+                tempoRestante--;
+                cronometroEl.textContent = tempoRestante + " segundos restantes";
+                if (tempoRestante <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Tempo esgotado! A resposta será enviada automaticamente.");
+                    enviarRespostaAutomatica();
+                }
+            }, 1000);
+        }
+
+        function enviarRespostaAutomatica() {
+            // Seleciona a resposta marcada, ou nenhuma se nada selecionado
+            const form = document.getElementById('form-quiz');
+            const radios = form.elements['resposta'];
+            let algumaSelecionada = false;
+
+            for(let i=0; i < radios.length; i++) {
+                if(radios[i].checked) {
+                    algumaSelecionada = true;
+                    break;
+                }
+            }
+
+            if (!algumaSelecionada) {
+                // Nenhuma resposta marcada, enviar form mesmo assim
+                // Para backend tratar como errada ou resposta em branco
+                form.submit();
+            } else {
+                form.submit();
+            }
+        }
+
+        window.onload = function() {
+            {% if not aviso %}
+                iniciarCronometro();
+            {% endif %}
+        };
+    </script>
+</head>
+<body>
+    <h1>Quiz de Compliance</h1>
+
+    <p><strong>Usuário:</strong> {{ nome_usuario }}</p>
+    <p><strong>Pontuação atual:</strong> {{ pontuacao }}</p>
+
+    {% if desafio_id %}
+        <div id="placar" style="border: 2px solid #34495e; padding: 15px; margin-bottom: 25px; background-color: #ecf0f1; border-radius: 8px;">
+            <h3>⚔️ Desafio em Andamento</h3>
+            <p><strong>Meta:</strong> 20 pontos</p>
+            <p><strong>{{ nome_desafiador }}:</strong> {{ pts_desafiador }} pontos {% if vez_atual == desafiador_id %}(🎯 sua vez){% endif %}</p>
+            <p><strong>{{ nome_desafiado }}:</strong> {{ pts_desafiado }} pontos {% if vez_atual == desafiado_id %}(🎯 sua vez){% endif %}</p>
+        </div>
+    {% endif %}
+
+    {% if aviso %}
+        <div class="aviso">{{ aviso }}</div>
+        <p><a href="{{ url_for('home') }}">🏠 Voltar ao Início</a></p>
+    {% else %}
+        {% if resultado %}
+            <p id="resultado" class="{{ 'correto' if cor_resultado == 'green' else 'errado' }}">{{ resultado }}</p>
+        {% endif %}
+
+        <div id="cronometro" style="font-weight: bold; margin-bottom: 10px;">30 segundos restantes</div>
+
+        <form id="form-quiz" method="POST">
+            <p><strong>{{ pergunta.enunciado }}</strong></p>
+            <input type="hidden" name="pergunta_id" value="{{ pergunta.id }}" />
+
+            <input type="radio" name="resposta" value="A" id="a" required />
+            <label for="a">{{ pergunta.alternativa_a }}</label><br>
+
+            <input type="radio" name="resposta" value="B" id="b" />
+            <label for="b">{{ pergunta.alternativa_b }}</label><br>
+
+            <input type="radio" name="resposta" value="C" id="c" />
+            <label for="c">{{ pergunta.alternativa_c }}</label><br>
+
+            <input type="radio" name="resposta" value="D" id="d" />
+            <label for="d">{{ pergunta.alternativa_d }}</label><br><br>
+
+            <button type="submit">Responder</button>
+        </form>
+    {% endif %}
+
+    <br>
+    <p><a href="{{ url_for('home') }}">🏠 Voltar ao Início</a></p>
+</body>
+</html>
